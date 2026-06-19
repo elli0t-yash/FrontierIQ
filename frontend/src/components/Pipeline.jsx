@@ -1,19 +1,20 @@
-const STAGES = [
+const DEFAULT_STAGES = [
   { id: 1, label: "Search" },
   { id: 2, label: "Rerank" },
   { id: 3, label: "Extract" },
   { id: 4, label: "Synthesize" },
 ];
 
-export default function Pipeline({ stage, running }) {
-  const activeStage = stage > 4 ? 4 : stage;
+export default function Pipeline({ stage, running, stages = DEFAULT_STAGES }) {
+  const activeStage = stage > stages.length ? stages.length : stage;
+  const completeAll = stage > stages.length;
 
   return (
     <div className="rounded-card border border-cardBorder bg-white p-5 shadow-sm">
-      <div className="relative grid grid-cols-4 gap-2">
+      <div className="relative grid gap-2" style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}>
         <div className="absolute left-[12.5%] right-[12.5%] top-5 h-0.5 bg-slate-200" />
-        {STAGES.map((item) => {
-          const complete = stage === 5 || item.id < activeStage;
+        {stages.map((item) => {
+          const complete = completeAll || item.id < activeStage;
           const active = running && item.id === activeStage;
           return (
             <div key={item.id} className="relative flex flex-col items-center gap-2">
@@ -37,7 +38,7 @@ export default function Pipeline({ stage, running }) {
         })}
       </div>
       <p className="mt-5 text-center text-sm font-medium text-slate-600">
-        {stage === 5 ? "Pipeline complete" : `${STAGES[activeStage - 1]?.label || "Starting"} in progress`}
+        {completeAll ? "Pipeline complete" : `${stages[activeStage - 1]?.label || "Starting"} in progress`}
       </p>
     </div>
   );

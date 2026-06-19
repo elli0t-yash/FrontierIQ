@@ -52,3 +52,49 @@ class ExtractRequest(BaseModel):
 class SynthesizeRequest(BaseModel):
     topic: str = Field(..., min_length=2)
     papers: List[Paper]
+
+
+class GapRequest(BaseModel):
+    topic: str = Field(..., min_length=2)
+    papers: List[Paper]
+    landscape: Landscape
+
+
+class CollisionRequest(BaseModel):
+    topic_a: str = Field(..., min_length=2)
+    topic_b: str = Field(..., min_length=2)
+
+
+class BuildRequest(BaseModel):
+    topic: str = Field(..., min_length=2)
+    landscape: Landscape
+    gaps: dict
+
+
+class WorkspaceCreateRequest(BaseModel):
+    topic: str = Field(..., min_length=2)
+    result_json: dict
+    is_shared: bool = False
+
+
+class AnnotationCreateRequest(BaseModel):
+    paper_title: str = Field(..., min_length=1)
+    note: str = Field(..., min_length=1)
+
+
+class OrgCreateRequest(BaseModel):
+    name: str = Field(..., min_length=1)
+
+
+class OrgInviteRequest(BaseModel):
+    email: str = Field(..., min_length=3)
+
+
+class WorkspaceShareRequest(BaseModel):
+    org_id: str = Field(..., min_length=1)
+
+
+class DigestCreateRequest(BaseModel):
+    topic: str = Field(..., min_length=2)
+    email: str = Field(..., min_length=3)
+    frequency: str = "weekly"

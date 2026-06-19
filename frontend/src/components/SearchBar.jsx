@@ -1,4 +1,6 @@
-export default function SearchBar({ topic, running, onChange, onRun }) {
+import BuilderModeToggle from "./BuilderModeToggle.jsx";
+
+export default function SearchBar({ topic, running, onChange, onRun, builderMode = false, onBuilderModeChange }) {
   return (
     <div className="rounded-card border border-cardBorder bg-white p-3 shadow-sm">
       <div className="flex gap-3">
@@ -20,6 +22,11 @@ export default function SearchBar({ topic, running, onChange, onRun }) {
           {running ? "Running" : "Run"}
         </button>
       </div>
+      {onBuilderModeChange && (
+        <div className="mt-3">
+          <BuilderModeToggle enabled={builderMode} onChange={onBuilderModeChange} />
+        </div>
+      )}
     </div>
   );
 }

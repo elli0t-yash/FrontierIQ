@@ -28,9 +28,28 @@ async def search_papers(topic: str, max_results: int = 12) -> list[Paper]:
     return []
 
 
-async def _search_arxiv(topic: str, max_results: int) -> list[Paper]:
+async def search_arxiv(
+    topic: str,
+    max_results: int,
+    date_from: str | None = None,
+    date_to: str | None = None,
+) -> list[Paper]:
+    return await _search_arxiv(topic, max_results, date_from, date_to)
+
+
+async def _search_arxiv(
+    topic: str,
+    max_results: int,
+    date_from: str | None = None,
+    date_to: str | None = None,
+) -> list[Paper]:
+    search_query = f"all:{topic}"
+    if date_from or date_to:
+        start = date_from or "190001010000"
+        end = date_to or "299912312359"
+        search_query = f"{search_query} AND submittedDate:[{start} TO {end}]"
     params = {
-        "search_query": f"all:{topic}",
+        "search_query": search_query,
         "max_results": str(max_results),
         "sortBy": "relevance",
         "sortOrder": "descending",

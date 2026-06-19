@@ -43,3 +43,22 @@ npm run dev
 ```
 
 The frontend runs on `http://localhost:3001`.
+
+## Supabase
+
+Create a Supabase project, run `backend/db/migrations/001_initial.sql` in the SQL editor, then set these values in `backend/.env`:
+
+```bash
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+RESEND_API_KEY=
+FRONTEND_URL=http://localhost:3001
+```
+
+Use `frontend/.env` for browser auth keys:
+
+```bash
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+```
